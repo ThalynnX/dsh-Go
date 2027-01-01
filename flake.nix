@@ -11,7 +11,7 @@
       pname = "dsh-go";
       version = "2.3.0";
       src = pkgs.fetchurl {
-        url = "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v${version}/dsh-go-linux-x64-${version}.AppImage";
+        url = "https://github.com/ThalynnX/dsh-go/releases/download/v${version}/dsh-go-linux-x64-${version}.AppImage";
         hash = "sha256-EgoKoGXqjkhexkHDc7gydXQImYDMUj/UCvFlfOrqULs=";
       };
       contents = pkgs.appimageTools.extract { inherit pname version src; };
@@ -27,7 +27,7 @@
           ];
           extraInstallCommands = ''
             cp -r ${contents}/usr/share "$out/share"
-            desktop="$out/share/applications/io.github.ccch1mneyyy.dsh_go.desktop"
+            desktop="$out/share/applications/io.github.thalynnx.dsh_go.desktop"
             chmod u+w "$desktop"
             substituteInPlace "$desktop" \
               --replace-fail "Categories=Development;Utility;Network;" "Categories=Development;" \
@@ -35,12 +35,12 @@
           '';
           meta = {
             description = "DeepSeek Harness desktop companion";
-            homepage = "https://github.com/ccch1mneyyy/dsh-Go";
+            homepage = "https://github.com/ThalynnX/dsh-go";
             license = pkgs.lib.licenses.agpl3Only;
             mainProgram = pname;
             platforms = [ "x86_64-linux" ];
           };
         };
       };
-    };
+    }
 }
