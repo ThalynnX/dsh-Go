@@ -22,9 +22,10 @@ jobs:
       - name: Rebrand identifiers to ThalynnX
         run: |
           set -e
-          files=$(grep -rl --exclude-dir=.git -e 'ccch1mneyyy' . || true)
+          files=$(grep -rlI --exclude-dir=.git -e 'ccch1mneyyy' . || true)
           if [ -n "$files" ]; then
-            echo "$files" | xargs sed -i '' \
+            echo "$files"
+            echo "$files" | tr '\n' '\0' | xargs -0 sed -i '' \
               -e 's/io\.github\.ccch1mneyyy/io.github.thalynnx/g' \
               -e 's#ccch1mneyyy/dsh-Go#ThalynnX/dsh-go#g' \
               -e 's#ccch1mneyyy/dsh-go#ThalynnX/dsh-go#g' \
@@ -36,6 +37,8 @@ jobs:
             git add -A
             git commit -m 'chore: 全部标识改为 ThalynnX' || true
             git push || true
+          else
+            echo 'no upstream author strings left'
           fi
 
       - name: Setup Flutter
@@ -56,7 +59,7 @@ jobs:
 
       - name: Build iOS (unsigned)
         working-directory: app
-        run: flutter build ios --release --no-codesign --scheme Runner
+        run: flutter build ios --release --no-codesign
 
       - name: Package IPA
         working-directory: app/build/ios/iphoneos
